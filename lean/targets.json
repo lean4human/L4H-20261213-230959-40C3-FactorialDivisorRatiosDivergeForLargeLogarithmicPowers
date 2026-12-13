@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "619ab8183234ee9e6d1ec83ea443d66a052b6bc3df208ae3c301d8dbb5b684d9",
-      "source": {
-        "revision": "c0fb074857f707306ae52c885e46adb5c7763ad8",
-        "path": "README.md",
-        "sha256": "06cc1d734c76b6b8757f09b744e02dca38853e22c657b37db8183c62de09f66b",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 9, p. 83, the conjecture introduced by “No doubt it is true that”.",
-        "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance established related logarithmic and power-scale estimates in 1996. The Formal Conjectures authors supplied the pinned statement."
-      },
       "reading": {
         "en": {
           "statement": "Is there a real number $C_0$ such that for every fixed real $C\\geq C_0$,\n$$\n\\lim_{n\\to\\infty}R\\bigl(n,\\lfloor(\\log n)^C\\rfloor\\bigr)=+\\infty?\n$$",
@@ -36,7 +23,44 @@
           "title": "Erdős 问题 420（一）阶乘约数个数之比在对数幂平移下的发散",
           "value": "形式化答案将确定，一个足够大的固定对数幂能否使约数个数之比最终超过任意给定的界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "自然数指标零和一组成有限初段。从二起对数为正，向下取整结果非负。从三起对数大于一，平移随指数不减。零平移给出比值一。",
+        "correspondence": {
+          "conclusion": "存在一个实数阈值。对每个达到阈值的固定指数和每个实数界，存在自然数起点，使比值在所有达到该起点的指标上至少达到该界。把界加一便得到严格超过的版本。",
+          "correspondence": "展开固定 Erdos420.F 的定义，得到 Target.lean 中 ratio 与 Nat.floor 的组合。上游实数幂记号对应 Real.rpow，外层实数 atTop 的 Eventually 对应稿件阈值，内层 Tendsto 连接自然数指标与实数比值的两个 atTop。",
+          "definitions": "原书的 d 和题库的 tau 均为正约数个数。局部 ratio 把平移后的阶乘约数个数作分子，原阶乘约数个数作分母。两项先转实数，再相除。平移采用自然对数的实数次幂并向下取整。",
+          "hypotheses": "固定指数取任意实数，指标沿自然数趋于无穷。稿件从二开始取极限，保证自然对数为正。原书、首问和目标均未引入额外猜想或条件。",
+          "reviewer": "site-review-HIEfCCo1Ms8CdWqkSeSBACysU3yQPqr876tTNgsc-sU",
+          "scope": "只覆盖第 420 题第一问。原书邻近段落的指标幂尺度下界、索引的第二和第三问、1996 年文献的低值子列和指标幂尺度发散均有各自的量词和适用尺度。",
+          "source_statement": "Erdős 与 Ronald L. Graham 的 1980 年专著第 9 节印刷第 83 页（PDF 第 79 页）中，“No doubt it is true that”引出足够大的指数下对数幂平移比值趋于无穷的猜想。Erdős Problems 第 420 题首问用同一比值和极限重述它。"
+        },
+        "dependencies": "数学对应使用 Mathlib 的约数计数、阶乘、自然下取整、实对数、实数幂和序滤子。固定 Formal Conjectures 文件中相关声明的正文是 sorry，冻结目标以自身的闭合 Prop 作为证明或否证的对象。",
+        "domains": "阈值和固定指数均为实数，阶乘下标及取整后的平移量均为自然数，约数计数经强制转换后作实数商，极限界也为实数。",
+        "evidence": {
+          "audit_sha256": "af318b744efbe139939df9f2e8f6a1e5af82bd7bad2a635c2b35bc53e5d73414",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cb724381e1a340a3f74d2a36cefcc3a815e7f4158abe25b91fa3bbe59e80ff2"
+        },
+        "nonvacuity": "每个实数阈值上方有实数，每个自然数起点上方有自然数，阶乘的正约数至少有一。从三起指数单调性和阶乘整除关系共同保证，任一固定指数若使比值发散，其上所有指数也使比值发散。",
+        "preparer": "site-publication-c0fb074857f707306ae52c885e46adb5c7763ad8",
+        "reviewer": "site-review-HIEfCCo1Ms8CdWqkSeSBACysU3yQPqr876tTNgsc-sU",
+        "source_sha256": "06cc1d734c76b6b8757f09b744e02dca38853e22c657b37db8183c62de09f66b",
+        "target_digest": "619ab8183234ee9e6d1ec83ea443d66a052b6bc3df208ae3c301d8dbb5b684d9"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, p. 83, the conjecture introduced by “No doubt it is true that”.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance established related logarithmic and power-scale estimates in 1996. The Formal Conjectures authors supplied the pinned statement.",
+        "revision": "c0fb074857f707306ae52c885e46adb5c7763ad8",
+        "sha256": "06cc1d734c76b6b8757f09b744e02dca38853e22c657b37db8183c62de09f66b"
+      },
+      "state": "ready",
+      "target_digest": "619ab8183234ee9e6d1ec83ea443d66a052b6bc3df208ae3c301d8dbb5b684d9"
     }
   }
 }
