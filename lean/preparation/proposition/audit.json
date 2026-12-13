@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "阈值处允许 C 等于 C0。若以严格大于阈值解释原书的 large，提升阈值一即可得含等号的写法，反向蕴含直接成立。",
+      "clause": "threshold-and-limit-en",
+      "conclusion": "内层 Tendsto 要求对每个实数界，比值在某个自然数起点之后处处达到该界。这正是英文公式的正无穷极限，可用界加一得到严格不等号。",
+      "definitions": "英文题面在极限项中以对数幂的下取整为第二个参数。Lean 先将自然数转为实数求自然对数，再用 Real.rpow 和 Nat.floor 构造该参数。",
+      "dependencies": "固定上游 Erdos420.erdos_420.parts.i 的第 98 至 100 行使用同一实数 Eventually 和内层 Tendsto。展开第 49 至 50 行的 F 后可静态逐项对照。",
+      "hypotheses": "英文题面的固定实数指数对该序列的全部指标保持相同。n 从二起便有正底数，冻结目标使用自然数全尾，有限初段不会改变条件。",
+      "nonvacuity": "任一实数阈值本身就是候选指数，任一起点上方都有指标。从三起平移及比值随指数不减，固定某个能发散的指数便足以给出一个实际阈值。",
+      "quantifiers": "外层实数 atTop 的 Eventually 展开为存在一个阈值，对每个不小于它的固定实数指数成立。固定指数和实数界之后，才取内层自然数起点。",
+      "scope_and_credit": "原书第 83 页的 for large α 和 Bloom 索引首问的 for large C 指向本条。Formal Conjectures 提供对应陈述，原始提问归 Erdős 和 Ronald L. Graham。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文大于等于号包含阈值本身。实数正无穷是趋向的方向，有限初段可取任意定义良好的值而不影响这个极限。",
+      "clause": "threshold-and-limit-zh",
+      "conclusion": "否证这个闭合命题须对每个候选阈值找到一个达到它的固定指数及一个实数界，使任意远处仍有指标对应的比值低于该界。这个顺序由两层 atTop 得出。",
+      "definitions": "中文公式以 R 表示阶乘的正约数个数之比，以对数幂的整数部分为平移。Lean 的 ratio 保持参数顺序，实数幂经过 Nat.floor 后充当自然数平移。",
+      "dependencies": "固定上游同样取实数指数和自然数指标。冻结稿与管理回读的中文题面三处公式逐字一致，通过同版 KaTeX 严格渲染，阈值、指数、取整和极限均与英文对应。",
+      "hypotheses": "中文题面明确指数为固定实数。中文假设令指标从二取极限，底数正性在整个相关尾部成立。原书这一句没有附加素数分布假设。",
+      "nonvacuity": "自然数 atTop 的每个尾集都有无穷多个指标，因而找到一次比值偏小无法给出否证。对于每个候选阈值还必须给出一个在该阈值上方可取的指数。",
+      "quantifiers": "中文的“是否存在”和“对每个固定”依次对应实数阈值的存在和阈值上方指数的全称量化。内层自然数起点可以依赖该指数与实数界。",
+      "scope_and_credit": "中文问句转述原书猜想和索引第 420 题第一问。书中随后另问两个稠密性问题，冻结 Prop 只为第一问提供可证明或否证的对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 h 为零时两个阶乘相同，比值为一。Lean 在 n 为零时仍可求值，因为零的阶乘为一，且该单点的延拓对极限没有影响。",
+      "clause": "divisor-ratio",
+      "conclusion": "定义式逐点给出原书中 d 的阶乘比。把第二参数代入取整的对数幂就得到索引中的 F，因而内层极限考察的是同一个比值。",
+      "definitions": "ArithmeticFunction.sigma 0 在正整数处给每个正约数的零次幂求和，得到正约数个数。分子使用 n 加 h 后的阶乘，分母使用 n 的阶乘，两个计数先转实数。",
+      "dependencies": "该片段直接调用 Mathlib 的 Nat.factorial 和 ArithmeticFunction.sigma。上游 F 第 49 至 50 行也对两个相同的阶乘计数分别作实数转换后相除。",
+      "hypotheses": "两个阶乘对自然数参数始终是正整数，所以 sigma 0 使用的对象满足稿件对约数计数的正性条件，分母也不会为零。",
+      "nonvacuity": "自然数阶乘都有正约数一，所以分母至少为一。若平移增加，旧分子阶乘整除新分子阶乘，其正约数是后者正约数的子集，实数商因此不减。",
+      "quantifiers": "英文定义按任意正整数 m 定义约数数目，再对每个正整数 n 和非负整数 h 定义比值。Lean 的局部 ratio 可以应用于任意自然数 n 与 h。",
+      "scope_and_credit": "原书先定义 d 再使用阶乘比，Bloom 索引把相同的计数记为 tau。1996 年四位作者用同一比值研究其他平移尺度，冻结稿按背景成果归功。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "二的自然对数在零与一之间，实数幂仍有定义。三起对数大于一。零和一处 Lean 的全定义取值允许序列覆盖全部自然数，且不影响 atTop。",
+      "clause": "floor-and-tail-domain",
+      "conclusion": "从二起将取整后的平移代入 ratio，得到稿件所写的同一序列。与冻结目标在这个尾部逐点相等就足以得到相同的趋于正无穷条件。",
+      "definitions": "Real.log 对自然数的实数转换求自然对数。Real.rpow 按实数指数求幂，Nat.floor 对非负实数给出不超过原值的最大自然数，与稿件的整数下取整相合。",
+      "dependencies": "固定上游第 43 至 50 行明确使用自然下取整，并说明它在非负输入上与整数下取整一致。第 99 行中的对数幂采用实数指数，与 Real.rpow 的显式写法对应。",
+      "hypotheses": "从二起 log n 大于零，所以任意实数指数的幂为正，整数下取整为非负。这样既符合 h 的定义域，也解释了 Lean 采用自然下取整的原因。",
+      "nonvacuity": "从三起，每增加指数，正底数的幂和取整均不减，再由阶乘整除得到比值单调。固定负指数的平移最终为零，比值最终为一。",
+      "quantifiers": "取整发生在每个自然数指标处。指数已先固定，指标再沿自然数 atTop 变化，故每个指数确定一条独立序列。",
+      "scope_and_credit": "原书在阶乘下标里用方括号写整数部分，Bloom 的第 420 题首问显式写向下取整。Formal Conjectures 用自然下取整表达同一尾部，稿件说明了底数为正的起点。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cb724381e1a340a3f74d2a36cefcc3a815e7f4158abe25b91fa3bbe59e80ff2",
+  "repository": "lean4human/L4H-20261213-230959-40C3-FactorialDivisorRatiosDivergeForLargeLogarithmicPowers",
+  "reviewer_operation": "site-review-HIEfCCo1Ms8CdWqkSeSBACysU3yQPqr876tTNgsc-sU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 年原书第 9 节印刷第 83 页（PDF 第 79 页）先定义 d 为约数个数，在平方根平移及略小的指标幂尺度估计之后，用“No doubt it is true that”引出对数幂平移，紧接着写“for large α”。本题改用 C 并把该短语展开成实数阈值。对充分大的指标，对数大于一，指数增大时平移及其阶乘正约数个数均不减，因此有一个能发散的固定指数与所有充分大固定指数均发散等价。Lean 外层在实数 atTop 下取 Eventually，内层是自然数到实数的全尾极限。固定上游的 F 展开后给出同一个比值和取整。原书随后提出的两个稠密性问题分别对应索引第二、第三问。1996 年作者版第 5 页在小于对数平方量级的平移下给出密度一指标上的比值趋于一，约束固定指数低于二的范围。第 6 页推论 2 由定理 3 把任意固定正倍对数平移的比值在无穷多个指标上压到二以下。第 9 页推论 3 的证明借引理 3 在指标的四分之九次幂平移给出趋于无穷的下界。该平移最终大于每个固定对数幂，故此下界无法推出目标较小平移的发散。上述文献覆盖原命题的背景和部分范围，原问的完整证明或否证仍由目标的两种方向表达。",
+  "source_digest": "06cc1d734c76b6b8757f09b744e02dca38853e22c657b37db8183c62de09f66b",
+  "target_id": "proposition"
+}
