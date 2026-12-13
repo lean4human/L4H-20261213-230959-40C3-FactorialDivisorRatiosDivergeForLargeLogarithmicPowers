@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "619ab8183234ee9e6d1ec83ea443d66a052b6bc3df208ae3c301d8dbb5b684d9",
       "source": {
-        "revision": "6a5caef4bcee314461ee773f79e53f3d8134aaa9",
+        "revision": "c0fb074857f707306ae52c885e46adb5c7763ad8",
         "path": "README.md",
-        "sha256": "c3577099abbe3a2d8c5ffbaf416432afc042dc8adc4e4b9f907f0dd70e967d1d",
+        "sha256": "06cc1d734c76b6b8757f09b744e02dca38853e22c657b37db8183c62de09f66b",
         "authors": [
           "Paul Erdős",
           "Ronald L. Graham"
         ],
-        "locator": "Section 9, p. 83, the paragraph beginning “No doubt it is true that”.",
+        "locator": "Section 9, p. 83, the conjecture introduced by “No doubt it is true that”.",
         "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance established related logarithmic and power-scale estimates in 1996. The Formal Conjectures authors supplied the pinned statement."
       },
       "reading": {
