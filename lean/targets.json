@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-230959-40C3-FactorialDivisorRatiosDivergeForLargeLogarithmicPowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "619ab8183234ee9e6d1ec83ea443d66a052b6bc3df208ae3c301d8dbb5b684d9",
+      "source": {
+        "revision": "6004570a7b25c360a94ade0629d7a67c61aceacd",
+        "path": "README.md",
+        "sha256": "220d28c73edbea2cfb6561f50c16fed7fc34c1f24a93508a3a43e8b2c192d4d1",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, p. 83, the paragraph beginning “No doubt it is true that”.",
+        "prior_credit": "Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance established related logarithmic and power-scale estimates in 1996. The Formal Conjectures authors supplied the pinned statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is there a real number $C_0$ such that for every fixed real $C\\geq C_0$,\n$$\n\\lim_{n\\to\\infty}R\\bigl(n,\\lfloor(\\log n)^C\\rfloor\\bigr)=+\\infty?\n$$",
+          "title": "Erdős Problem 420 (i) — Divergence of factorial divisor ratios at powers of the logarithm",
+          "value": "A checked answer would determine whether a sufficiently large fixed power of the logarithm forces the divisor-count ratio to exceed every bound at all sufficiently large indices."
+        },
+        "zh": {
+          "statement": "是否存在实数 $C_0$，使得对每个固定的实数 $C\\geq C_0$，下列极限成立？\n$$\n\\lim_{n\\to\\infty}R\\bigl(n,\\lfloor(\\log n)^C\\rfloor\\bigr)=+\\infty.\n$$",
+          "title": "Erdős 问题 420（一）阶乘约数个数之比在对数幂平移下的发散",
+          "value": "形式化答案将确定，一个足够大的固定对数幂能否使约数个数之比最终超过任意给定的界。"
+        }
+      }
+    }
+  }
 }
