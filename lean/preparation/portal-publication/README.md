@@ -17,7 +17,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Paul Erdős and Ronald L. Graham, Old and new problems and results in combinatorial number theory (1980), Section 9, p. 83, the paragraph beginning “No doubt it is true that”.
+    Paul Erdős and Ronald L. Graham, Old and new problems and results in combinatorial number theory (1980), Section 9, p. 83, the conjecture introduced by “No doubt it is true that”.
 
 ## Definitions and assumptions
 
@@ -31,11 +31,11 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 Authors: Paul Erdős, Ronald L. Graham
 
-Location: Section 9, p. 83, the paragraph beginning “No doubt it is true that”.
+Location: Section 9, p. 83, the conjecture introduced by “No doubt it is true that”.
 
 Erdős and Ronald L. Graham stated the conjecture. Erdős, S. W. Graham, Ivić and Pomerance established related logarithmic and power-scale estimates in 1996. The Formal Conjectures authors supplied the pinned statement.
 
-Previous manuscript commit: `6004570a7b25c360a94ade0629d7a67c61aceacd`
+Previous manuscript commit: `6a5caef4bcee314461ee773f79e53f3d8134aaa9`
 
 ## 中文题名
 
@@ -58,4 +58,4 @@ $\log$ 表示自然对数，$\lfloor x\rfloor$ 表示不超过 $x$ 的最大整�
 
 ## 中文来源说明
 
-Paul Erdős 与 Ronald L. Graham，《Old and new problems and results in combinatorial number theory》（1980 年），第 9 节，第 83 页，以“No doubt it is true that”开头的对数幂平移猜想。
+Paul Erdős 与 Ronald L. Graham，《Old and new problems and results in combinatorial number theory》（1980 年），第 9 节，第 83 页，含“No doubt it is true that”的对数幂平移猜想。
